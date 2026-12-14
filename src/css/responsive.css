@@ -1,0 +1,168 @@
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+
+    .topbar {
+        padding: 0 25px;
+    }
+
+    .dashboard-content {
+        padding: 30px 25px 45px;
+    }
+
+    .task-overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* Smaller tablets */
+
+@media (max-width: 768px) {
+
+    .sidebar,
+    .sidebar-checkbox {
+        display: none;
+    }
+
+    .topbar {
+        height: 62px;
+        padding: 0 20px;
+    }
+
+    .dashboard-content {
+        padding: 27px 20px 105px;
+    }
+
+    .welcome-section {
+        margin-bottom: 28px;
+    }
+
+    .welcome-date-card {
+        display: none;
+    }
+
+    .overview-grid {
+        gap: 10px;
+    }
+
+    .overview-card {
+        padding: 15px 12px;
+    }
+
+    .card-label {
+        font-size: 10px;
+    }
+
+    .card-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .card-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .card-value {
+        font-size: 25px;
+        margin-top: 14px;
+    }
+
+    .card-description {
+        font-size: 9px;
+    }
+
+    .task-overview-grid {
+        margin-top: 22px;
+        gap: 14px;
+    }
+
+    .content-panel {
+        padding: 19px 16px;
+    }
+
+    .weekly-panel {
+        margin-top: 14px;
+    }
+
+    /* Mobile navigation */
+
+    .mobile-navigation {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        background: rgba(255, 255, 255, 0.97);
+        border-top: 1px solid var(--border-color);
+        z-index: 50;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .mobile-nav-link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        text-decoration: none;
+        color: var(--text-muted);
+        font-size: 10px;
+        min-width: 55px;
+    }
+
+    .mobile-nav-icon {
+        font-size: 21px;
+        line-height: 1;
+    }
+
+    .mobile-nav-link.active {
+        color: var(--accent-text);
+        font-weight: 650;
+    }
+
+}
+
+/* Small phones */
+
+@media (max-width: 380px) {
+
+    .dashboard-content {
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+
+    .topbar {
+        padding: 0 13px;
+    }
+
+    .overview-grid {
+        gap: 7px;
+    }
+
+    .overview-card {
+        padding: 13px 9px;
+    }
+
+    .card-label {
+        font-size: 9px;
+    }
+
+    .card-value {
+        font-size: 22px;
+    }
+
+    .card-description {
+        font-size: 8px;
+    }
+
+    .task-status {
+        display: none;
+    }
+
+}

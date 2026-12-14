@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap');
+
+
+:root {
+    
+    /* Font */
+    --font-primary: 'DM Sans', sans-serif;
+    --font-heading: 'Syne', sans-serif;
+
+
+    /* Backgrounds */
+    --bg-primary: #F8F9FA;
+    --bg-surface: #FFFFFF;
+    --bg-soft: #FFF5ED;
+
+    /* Orange accent */
+    --accent-primary: #E88945;
+    --accent-hover: #D97532;
+    --accent-light: #FFF1E6;
+    --accent-text: #B85D24;
+
+    /* Text */
+    --text-primary: #30343B;
+    --text-secondary: #737B83;
+    --text-muted: #A0A5AB;
+
+    /* Borders */
+    --border-color: #E8E9EB;
+
+    /* Status */
+    --success: #38956B;
+    --success-light: #EAF5EF;
+
+    --warning: #D69A42;
+    --warning-light: #FFF5E5;
+
+    --danger: #D65B57;
+    --danger-light: #FCEDEC;
+
+    /* Typography */
+    --font-main: 'Inter', sans-serif;
+
+    /* Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(35, 40, 45, 0.035);
+
+    /* Layout */
+    --sidebar-width: 250px;
+    --sidebar-collapsed-width: 78px;
+    --header-height: 72px;
+
+    /* Transitions */
+    --transition: 0.25s ease;
+}
