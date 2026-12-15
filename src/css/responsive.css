@@ -631,4 +631,21 @@
     }
 }
 
+/* ========================================
+   MOBILE VIEW TRANSITION LAYERS
+======================================== */
+
+@media (max-width: 768px) {
+
+    /* Give the mobile sidebar its own transition layer */
+    .sidebar {
+        view-transition-name: mobile-sidebar;
+    }
+
+    /* Give the floating toggle its own transition layer */
+    .sidebar-toggle-mobile {
+        view-transition-name: mobile-sidebar-toggle;
+    }
+
+}
 
