@@ -1,6 +1,7 @@
 
 import { renderDashboard } from './modules/dashboard/dashboard.js';
 import { renderTasks } from './modules/tasks/taskManager.js';
+import { taskInitial } from './modules/tasks/taskManager.js';
 
 function renderPage(path) {
 
@@ -17,6 +18,7 @@ function renderPage(path) {
     // Render the correct page
     if (isTasksPage) {
         pageContent.innerHTML = renderTasks();
+        taskInitial();
     } else {
         pageContent.innerHTML = renderDashboard();
     }

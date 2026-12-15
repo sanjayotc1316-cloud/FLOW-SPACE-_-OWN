@@ -1,3 +1,4 @@
+let tasks = new Array
 
 export function renderTasks() {
     return `
@@ -218,139 +219,6 @@ export function renderTasks() {
 
                 <!-- TASK LIST -->
                 <div class="tasks-list" id="tasks-list">
-
-                    <article class="managed-task">
-
-                        <div class="managed-task-check completed-check">
-                            ✓
-                        </div>
-
-                        <div class="managed-task-info">
-                            <h3 class="task-done">
-                                Review JavaScript concepts
-                            </h3>
-
-                            <div class="managed-task-meta">
-                                <span>Learning</span>
-                                <span>•</span>
-                                <span>Due Dec 15</span>
-                            </div>
-                        </div>
-
-                        <span class="priority-badge high-priority">
-                            High
-                        </span>
-
-                        <span class="managed-status completed-status">
-                            Completed
-                        </span>
-
-                        <button
-                            class="task-more-button"
-                            type="button"
-                            aria-label="Task options"
-                        >
-                            ⋮
-                        </button>
-
-                    </article>
-
-                    <article class="managed-task">
-
-                        <div class="managed-task-check"></div>
-
-                        <div class="managed-task-info">
-                            <h3>Complete college assignment</h3>
-
-                            <div class="managed-task-meta">
-                                <span>College</span>
-                                <span>•</span>
-                                <span>Due Dec 16</span>
-                            </div>
-                        </div>
-
-                        <span class="priority-badge medium-priority">
-                            Medium
-                        </span>
-
-                        <span class="managed-status pending-status">
-                            Pending
-                        </span>
-
-                        <button
-                            class="task-more-button"
-                            type="button"
-                            aria-label="Task options"
-                        >
-                            ⋮
-                        </button>
-
-                    </article>
-
-                    <article class="managed-task">
-
-                        <div class="managed-task-check"></div>
-
-                        <div class="managed-task-info">
-                            <h3>Work on Flow Space</h3>
-
-                            <div class="managed-task-meta">
-                                <span>Project</span>
-                                <span>•</span>
-                                <span>Due Dec 17</span>
-                            </div>
-                        </div>
-
-                        <span class="priority-badge high-priority">
-                            High
-                        </span>
-
-                        <span class="managed-status pending-status">
-                            Pending
-                        </span>
-
-                        <button
-                            class="task-more-button"
-                            type="button"
-                            aria-label="Task options"
-                        >
-                            ⋮
-                        </button>
-
-                    </article>
-
-                    <article class="managed-task">
-
-                        <div class="managed-task-check"></div>
-
-                        <div class="managed-task-info">
-                            <h3>Practice Python programming</h3>
-
-                            <div class="managed-task-meta">
-                                <span>Learning</span>
-                                <span>•</span>
-                                <span>Due Dec 19</span>
-                            </div>
-                        </div>
-
-                        <span class="priority-badge low-priority">
-                            Low
-                        </span>
-
-                        <span class="managed-status pending-status">
-                            Pending
-                        </span>
-
-                        <button
-                            class="task-more-button"
-                            type="button"
-                            aria-label="Task options"
-                        >
-                            ⋮
-                        </button>
-
-                    </article>
-
                 </div>
 
                 <!-- EMPTY STATE -->
@@ -368,4 +236,104 @@ export function renderTasks() {
 
         </div>
     `;
+}
+
+
+export function taskInitial(){
+    let taskForm = document.querySelector("#task-form");
+
+    taskForm.addEventListener('submit', function(event){
+        event.preventDefault();
+
+        const title = document.querySelector("#task-title").value
+        const category = document.querySelector("#task-category").value
+        const priority = document.querySelector("#task-priority").value
+        const dueDate = document.querySelector("#task-due-date").value
+        const status = document.querySelector("#task-status").value
+        const description = document.querySelector("#task-description").value
+
+        const Tasks = {
+            id: crypto.randomUUID(),
+            title: title,
+            category: category,
+            priority: priority,
+            dueDate: dueDate,
+            status: status,
+            description: description
+        }
+
+        tasks.push(Tasks);
+        taskForm.reset();
+        renderTasksList();
+    })
+}
+
+function renderTasksList(){
+    let tasksList = document.querySelector("#tasks-list")
+
+    tasksList.innerHTML = "";
+
+    tasks.forEach(function(task){
+        let taskPriority = "";
+        let taskStatus = "";
+
+        if(task.priority === "High"){
+            taskPriority = "high-priority"
+        }
+        else if(task.priority === "Medium"){
+            taskPriority = "medium-priority"
+        }
+        else if(task.priority === "Low"){
+            taskPriority = "low-priority";
+        }
+
+
+        if(task.status === "Pending"){
+            taskStatus = "pending-status"
+        }
+        else if(task.status === "Completed"){
+            taskStatus = "completed-status"
+        }
+
+        let checkBox = "";
+        if(task.status === "Completed"){
+            checkBox = "completed-check"
+        }
+
+
+        const taskHTML = `
+    <article class="managed-task">
+
+        <div class="managed-task-check ${checkBox}" data-id="${task.id}">
+            ${task.status === "Completed" ? "✓" : ""}
+        </div>
+
+        <div class="managed-task-info">
+            <h3>${task.title}</h3>
+
+            <div class="managed-task-meta">
+                <span>${task.category}</span>
+                <span>•</span>
+                <span>Due ${task.dueDate}</span>
+            </div>
+        </div>
+
+        <span class="priority-badge ${taskPriority}">
+            ${task.priority}
+        </span>
+
+        <span class="managed-status ${taskStatus}">
+            ${task.status}
+        </span>
+
+        <button class="task-more-button" type="button">
+            ⋮
+        </button>
+
+    </article>
+`;
+
+
+     tasksList.innerHTML += taskHTML;
+    })
 }
