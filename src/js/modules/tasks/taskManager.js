@@ -265,7 +265,10 @@ export function taskInitial(){
         tasks.push(Tasks);
         taskForm.reset();
         renderTasksList();
+        
     })
+
+    handleTaskCompletion();
 }
 
 function renderTasksList(){
@@ -311,6 +314,10 @@ function renderTasksList(){
         <div class="managed-task-info">
             <h3>${task.title}</h3>
 
+            <p class="managed-task-description">
+                ${task.description}
+            </p>
+
             <div class="managed-task-meta">
                 <span>${task.category}</span>
                 <span>•</span>
@@ -335,5 +342,30 @@ function renderTasksList(){
 
 
      tasksList.innerHTML += taskHTML;
+    })
+}
+
+function handleTaskCompletion(){
+    let parentCheckBox = document.querySelector("#tasks-list")
+
+    parentCheckBox.addEventListener('click', function(event){
+        let clickedCheckBox = event.target.closest('.managed-task-check')
+
+        if(clickedCheckBox !== null){
+            let taskId = clickedCheckBox.dataset.id;
+
+            let selectedTask = tasks.find(function(task){
+                return task.id === taskId
+            })
+
+            if(selectedTask.status === "Pending"){
+                selectedTask.status = "Completed"
+                renderTasksList();
+            }
+            else if(selectedTask.status === "Completed"){
+                selectedTask.status = "Pending"
+                renderTasksList();
+            }
+        }
     })
 }

@@ -423,6 +423,51 @@
     font-size: 12px;
 }
 
+/* CHECKBOX ANIMATION */
+
+.managed-task-check {
+    cursor: pointer;
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.2s ease,
+        box-shadow 0.25s ease;
+}
+
+/* Hover effect */
+.managed-task-check:hover {
+    transform: scale(1.08);
+    border-color: #E88945;
+}
+
+/* Click feedback */
+.managed-task-check:active {
+    transform: scale(0.88);
+}
+
+/* Completed checkbox */
+.managed-task-check.completed-check {
+    animation: checkboxPop 0.3s ease;
+    border-color: #E88945;
+    background: #E88945;
+    box-shadow: 0 0 0 4px rgba(232, 137, 69, 0.12);
+}
+
+/* Completion animation */
+@keyframes checkboxPop {
+    0% {
+        transform: scale(0.85);
+    }
+
+    55% {
+        transform: scale(1.18);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
 .completed-check {
     border-color: #E88945;
     background: #E88945;
@@ -445,6 +490,18 @@
 .managed-task-info h3.task-done {
     color: #92989F;
     text-decoration: line-through;
+}
+
+/* TASK DESCRIPTION */
+
+.managed-task-description {
+    margin: 0 0 10px;
+    color: #737B83;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: normal;
 }
 
 .managed-task-meta {
@@ -615,6 +672,13 @@
 
 @media (max-width: 480px) {
 
+    
+    .managed-task-description {
+    font-size: 11px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+       
     .tasks-content {
         gap: 18px;
     }
