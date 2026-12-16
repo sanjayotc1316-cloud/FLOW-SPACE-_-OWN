@@ -336,15 +336,27 @@ function renderTasksList(){
             ${task.status}
         </span>
 
-        <button class="task-more-button" type="button">
-            ⋮
+        <button class="task-delete-button" type="button" aria-label="Delete task">
+    <svg 
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#D9534F"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <path d="M3 6h18"/>
+        <path d="M8 6V4h8v2"/>
+        <path d="M19 6l-1 14H6L5 6"/>
+        <path d="M10 11v5M14 11v5"/>
+    </svg>
         </button>
 
     </article>
 `;
-
-console.log(tasksList.children.length);
-console.log(emptyState);
 
      tasksList.innerHTML += taskHTML;
     })

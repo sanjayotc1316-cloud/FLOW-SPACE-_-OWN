@@ -592,6 +592,67 @@
     font-size: 12px;
 }
 
+/* DELETE TASK BUTTON */
+.task-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 8px 13px;
+
+    background: #FFF1EF;
+    color: #D9534F;
+
+    border: 1px solid #F8D6D3;
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.2s ease,
+        box-shadow 0.25s ease;
+}
+
+.task-delete-button svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.task-delete-button:hover svg {
+    stroke: #FFFFFF;
+    transition: stroke 0.25s ease;
+}
+
+.task-delete-button:hover {
+    background: #D9534F;
+    color: #FFFFFF;
+    border-color: #D9534F;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 4px 10px rgba(217, 83, 79, 0.18);
+}
+
+.task-delete-button:active {
+    transform: scale(0.94);
+}
+
+.task-delete-button:focus-visible {
+    outline: 3px solid rgba(217, 83, 79, 0.2);
+    outline-offset: 3px;
+}
+
 /* =========================================
    RESPONSIVE DESIGN
 ========================================= */
@@ -778,6 +839,16 @@
     .task-more-button {
         display: none;
     }
+
+    .task-delete-button {
+    padding: 7px 10px;
+    gap: 5px;
+
+    font-size: 11px;
+    border-radius: 7px;
+
+    flex-shrink: 0;
+}
 
 }
 
