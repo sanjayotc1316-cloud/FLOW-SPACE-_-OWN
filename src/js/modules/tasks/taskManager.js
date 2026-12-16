@@ -242,6 +242,16 @@ export function renderTasks() {
 export function taskInitial(){
     let taskForm = document.querySelector("#task-form");
 
+    let priorityFilter = document.querySelector("#priority-filter")
+    priorityFilter.addEventListener('change',function(){
+        renderTasksList();
+    })
+
+    let categoryFilter = document.querySelector("#category-filter")
+    categoryFilter.addEventListener('click',function(){
+        renderTasksList();
+    })
+
     taskForm.addEventListener('submit', function(event){
         event.preventDefault();
 
@@ -276,11 +286,27 @@ function renderTasksList(){
     let tasksList = document.querySelector("#tasks-list")
 
     tasksList.innerHTML = "";
+    let selectedPriority = document.querySelector("#priority-filter").value
+
+    let selectedCategory = document.querySelector("#category-filter").value
 
     let emptyState = document.getElementById("tasks-empty-state")
 
+    let filteredTasks = tasks.filter(function(task){
+        if(selectedPriority === "all"){
+            return true;
+        }
+        return task.priority === selectedPriority;
+    })
 
-    tasks.forEach(function(task){
+    filteredTasks = filteredTasks.filter(function(task){
+        if(selectedCategory === "all"){
+            return true;
+        }
+        return task.category === selectedCategory;
+    })
+
+    filteredTasks.forEach(function(task){
         let taskPriority = "";
         let taskStatus = "";
 
