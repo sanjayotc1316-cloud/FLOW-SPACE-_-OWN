@@ -227,7 +227,7 @@ export function renderTasks() {
                     id="tasks-empty-state"
                     hidden
                 >
-                    <span>✦</span>
+                    <span></span>
                     <h3>No tasks found</h3>
                     <p>Your tasks will appear here.</p>
                 </div>
