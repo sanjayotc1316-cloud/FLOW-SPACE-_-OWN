@@ -249,7 +249,12 @@ export function taskInitial(){
     })
 
     let categoryFilter = document.querySelector("#category-filter")
-    categoryFilter.addEventListener('click',function(){
+    categoryFilter.addEventListener('change',function(){
+        renderTasksList();
+    })
+
+    let searchFilter = document.querySelector("#task-search")
+    searchFilter.addEventListener('input',function(){
         renderTasksList();
     })
 
@@ -291,6 +296,8 @@ function renderTasksList(){
 
     let selectedCategory = document.querySelector("#category-filter").value
 
+    let searchValue = document.querySelector("#task-search").value
+
     let emptyState = document.getElementById("tasks-empty-state")
 
     let filteredTasks = tasks.filter(function(task){
@@ -305,6 +312,14 @@ function renderTasksList(){
             return true;
         }
         return task.category === selectedCategory;
+    })
+
+    filteredTasks = filteredTasks.filter(function(task){
+        let title = task.title.toLowerCase();
+
+        let description = task.description.toLowerCase();
+
+        return title.includes(searchValue.toLowerCase()) || description.includes(searchValue.toLowerCase());
     })
 
     filteredTasks.forEach(function(task){
