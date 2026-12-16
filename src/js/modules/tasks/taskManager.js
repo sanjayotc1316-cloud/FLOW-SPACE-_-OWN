@@ -168,6 +168,7 @@ export function renderTasks() {
                         <option value="Learning">Learning</option>
                         <option value="Project">Project</option>
                         <option value="Personal">Personal</option>
+                        <option value="Other">Other</option>
                     </select>
 
                     <select id="priority-filter"
