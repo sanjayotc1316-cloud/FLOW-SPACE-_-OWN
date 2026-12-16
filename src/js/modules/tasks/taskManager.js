@@ -267,7 +267,7 @@ export function taskInitial(){
         renderTasksList();
         
     })
-
+    renderTasksList();
     handleTaskCompletion();
 }
 
@@ -275,6 +275,9 @@ function renderTasksList(){
     let tasksList = document.querySelector("#tasks-list")
 
     tasksList.innerHTML = "";
+
+    let emptyState = document.getElementById("tasks-empty-state")
+
 
     tasks.forEach(function(task){
         let taskPriority = "";
@@ -340,9 +343,18 @@ function renderTasksList(){
     </article>
 `;
 
+console.log(tasksList.children.length);
+console.log(emptyState);
 
      tasksList.innerHTML += taskHTML;
     })
+
+    if(tasksList.children.length === 0){
+        emptyState.hidden = false;
+    }
+    else if(tasksList.children.length !== 0){
+        emptyState.hidden = true;
+    }
 }
 
 function handleTaskCompletion(){
