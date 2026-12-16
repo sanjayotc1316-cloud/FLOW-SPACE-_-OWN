@@ -27,7 +27,7 @@ export function renderTasks() {
                         <span>Total Tasks</span>
                         <span class="task-stat-icon orange-stat">▤</span>
                     </div>
-                    <h2 id="total-tasks">12</h2>
+                    <h2 id="total-tasks">0</h2>
                     <p>Tasks in your workspace</p>
                 </article>
 
@@ -36,7 +36,7 @@ export function renderTasks() {
                         <span>Completed</span>
                         <span class="task-stat-icon green-stat">✓</span>
                     </div>
-                    <h2 id="completed-tasks">07</h2>
+                    <h2 id="completed-tasks">0</h2>
                     <p>Successfully completed</p>
                 </article>
 
@@ -45,7 +45,7 @@ export function renderTasks() {
                         <span>Pending</span>
                         <span class="task-stat-icon yellow-stat">◷</span>
                     </div>
-                    <h2 id="pending-tasks">05</h2>
+                    <h2 id="pending-tasks">0</h2>
                     <p>Waiting to be completed</p>
                 </article>
 

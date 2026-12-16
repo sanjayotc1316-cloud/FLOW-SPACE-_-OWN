@@ -70,7 +70,7 @@ export function renderDashboard() {
                             </span>
                         </div>
 
-                        <h3 class="card-value" id="dashboard-total">12</h3>
+                        <h3 class="card-value" id="dashboard-total">0</h3>
                         <p class="card-description">Tasks in your workspace</p>
 
                     </article>
@@ -88,7 +88,7 @@ export function renderDashboard() {
                             </span>
                         </div>
 
-                        <h3 class="card-value" id="dashboard-completed">07</h3>
+                        <h3 class="card-value" id="dashboard-completed">0</h3>
                         <p class="card-description">Tasks successfully completed</p>
 
                     </article>
@@ -106,7 +106,7 @@ export function renderDashboard() {
                             </span>
                         </div>
 
-                        <h3 class="card-value" id="dashboard-pending">05</h3>
+                        <h3 class="card-value" id="dashboard-pending">0</h3>
                         <p class="card-description">Tasks waiting to be done</p>
 
                     </article>
