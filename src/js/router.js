@@ -1,5 +1,6 @@
 
 import { renderDashboard } from './modules/dashboard/dashboard.js';
+import { updateDashboardCount } from './modules/dashboard/dashboard.js';
 import { renderTasks } from './modules/tasks/taskManager.js';
 import { taskInitial } from './modules/tasks/taskManager.js';
 
@@ -21,6 +22,7 @@ function renderPage(path) {
         taskInitial();
     } else {
         pageContent.innerHTML = renderDashboard();
+        updateDashboardCount();
     }
 
     // Update breadcrumb

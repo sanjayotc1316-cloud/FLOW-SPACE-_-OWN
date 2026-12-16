@@ -1,3 +1,20 @@
+import { tasks } from "../tasks/taskManager";
+
+export function updateDashboardCount(){
+    let totalCount = tasks.length;
+    document.querySelector("#dashboard-total").textContent = totalCount;
+
+    let completedCount = tasks.filter(function(task){
+        return task.status === "Completed"
+    }).length
+    document.querySelector("#dashboard-completed").textContent = completedCount
+
+    let pendingCount = tasks.filter(function(task){
+        return task.status === "Pending"
+    }).length
+    document.querySelector("#dashboard-pending").textContent = pendingCount
+}
+
 
 export function renderDashboard() {
     return `
@@ -53,7 +70,7 @@ export function renderDashboard() {
                             </span>
                         </div>
 
-                        <h3 class="card-value">12</h3>
+                        <h3 class="card-value" id="dashboard-total">12</h3>
                         <p class="card-description">Tasks in your workspace</p>
 
                     </article>
@@ -71,7 +88,7 @@ export function renderDashboard() {
                             </span>
                         </div>
 
-                        <h3 class="card-value">07</h3>
+                        <h3 class="card-value" id="dashboard-completed">07</h3>
                         <p class="card-description">Tasks successfully completed</p>
 
                     </article>
@@ -89,7 +106,7 @@ export function renderDashboard() {
                             </span>
                         </div>
 
-                        <h3 class="card-value">05</h3>
+                        <h3 class="card-value" id="dashboard-pending">05</h3>
                         <p class="card-description">Tasks waiting to be done</p>
 
                     </article>

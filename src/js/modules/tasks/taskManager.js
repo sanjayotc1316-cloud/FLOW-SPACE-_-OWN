@@ -1,4 +1,4 @@
-let tasks = new Array
+export let tasks = new Array
 
 export function renderTasks() {
     return `
@@ -140,7 +140,7 @@ export function renderTasks() {
                         <p>Manage and track your daily activities.</p>
                     </div>
 
-                    <span class="task-count-label">12 tasks</span>
+                    <span class="task-count-label" id="task-count-label">12 tasks</span>
 
                 </div>
 
@@ -188,7 +188,7 @@ export function renderTasks() {
                         type="button"
                         data-filter="all"
                     >
-                        All tasks <span>12</span>
+                        All tasks <span id="all-tasks-count">12</span>
                     </button>
 
                     <button
@@ -269,6 +269,7 @@ export function taskInitial(){
     })
     renderTasksList();
     handleTaskCompletion();
+    handleTaskDeletion();
 }
 
 function renderTasksList(){
@@ -336,7 +337,10 @@ function renderTasksList(){
             ${task.status}
         </span>
 
-        <button class="task-delete-button" type="button" aria-label="Delete task">
+        <button class="task-delete-button" 
+            type="button" 
+            data-id="${task.id}"
+            aria-label="Delete task">
     <svg 
         xmlns="http://www.w3.org/2000/svg"
         width="16"
@@ -367,6 +371,8 @@ function renderTasksList(){
     else if(tasksList.children.length !== 0){
         emptyState.hidden = true;
     }
+
+    updateCount();
 }
 
 function handleTaskCompletion(){
@@ -392,4 +398,40 @@ function handleTaskCompletion(){
             }
         }
     })
+}
+
+function handleTaskDeletion(){
+    let tasksList = document.querySelector("#tasks-list")
+
+    tasksList.addEventListener('click',function(event){
+        let selectedDelete = event.target.closest('.task-delete-button')
+
+        if(selectedDelete !== null){
+            let delId = selectedDelete.dataset.id;
+
+            tasks = tasks.filter(function(task){
+            return task.id !== delId;
+        })
+
+            renderTasksList();
+        }
+        
+    })
+}
+
+function updateCount(){
+    let totalTaskCount = tasks.length;
+    document.querySelector("#total-tasks").textContent = totalTaskCount
+    document.querySelector("#all-tasks-count").textContent = totalTaskCount
+    document.querySelector("#task-count-label").textContent = totalTaskCount
+
+    let completedCount = tasks.filter(function(task){
+        return task.status === "Completed"
+    }).length;
+    document.querySelector("#completed-tasks").textContent = completedCount
+
+    let pendingCount = tasks.filter(function(task){
+        return task.status === "Pending"
+    }).length;
+    document.querySelector("#pending-tasks").textContent = pendingCount
 }
