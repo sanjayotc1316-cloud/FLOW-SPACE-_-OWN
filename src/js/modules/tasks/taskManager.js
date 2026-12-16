@@ -52,7 +52,7 @@ export function renderTasks() {
             </section>
 
             <!-- ADD TASK FORM -->
-            <section class="content-panel add-task-panel">
+            <section class="content-panel add-task-panel" id="add-task-section">
 
                 <div class="panel-heading">
                     <div>
@@ -256,6 +256,14 @@ export function taskInitial(){
     let searchFilter = document.querySelector("#task-search")
     searchFilter.addEventListener('input',function(){
         renderTasksList();
+    })
+
+    let addTaskButton = document.querySelector(".add-task-button");
+    addTaskButton.addEventListener('click',function(){
+        document.querySelector("#add-task-section").scrollIntoView({
+            behaviour: "smooth",
+            block: "start"
+        })
     })
 
     taskForm.addEventListener('submit', function(event){
