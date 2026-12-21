@@ -15,6 +15,62 @@ export function updateDashboardCount(){
     document.querySelector("#dashboard-pending").textContent = pendingCount
 }
 
+export function renderTodayTasks(){
+
+    let todayList = document.querySelector("#dashboard-today-list")
+
+    let currentDate = new Date;
+    let year = currentDate.getFullYear();
+    let month = (currentDate.getMonth() + 1).toString().padStart(2,"0");
+    let day = (currentDate.getDate()).toString().padStart(2,"0");
+
+    let todayDate = `${year}-${month}-${day}`;
+
+    let todayTasks = tasks.filter(function(task){
+        return task.dueDate === todayDate;
+    })
+
+    todayList.innerHTML = "";
+
+    todayTasks.forEach(function(task){
+
+        let isCompleted = task.status === "Completed";
+
+        let taskHTML = `
+                        <div class="task-item">
+                            <span class="task-checkbox ${isCompleted ? 'completed-checkbox' : ''}" data-id="${task.id}">
+                                ${isCompleted ? '✓' : ''}
+                            </span>
+                            <span class="task-status ${isCompleted ? 'status-completed' : 'status-pending'}">
+                                ${isCompleted ? 'Done' : 'Pending'}
+                            </span>
+                            <div class="task-details">
+                                <strong>${task.title}</strong>
+                                <span>${task.category} · ${task.priority} priority</span>
+                            </div>
+
+                        </div>
+`;
+
+    todayList.innerHTML += taskHTML;
+    })
+
+    todayList.addEventListener('click',function(event){
+        let checkBox = event.target.closest('.task-checkbox')
+
+        if(checkBox === null){
+            return;
+        }
+        let taskId = checkBox.dataset.id;
+
+        let selectedTask = tasks.find(function(task){
+            return task.id === taskId;
+        });
+    })
+ 
+
+}
+
 
 export function renderDashboard() {
     return `
@@ -130,34 +186,7 @@ export function renderDashboard() {
                         <a href="/tasks" class="text-link">View all →</a>
                     </div>
 
-                    <div class="task-list">
-
-                        <div class="task-item">
-                            <span class="task-checkbox completed-checkbox">✓</span>
-                            <div class="task-details">
-                                <strong>Review JavaScript concepts</strong>
-                                <span>Learning · High priority</span>
-                            </div>
-                            <span class="task-status status-completed">Done</span>
-                        </div>
-
-                        <div class="task-item">
-                            <span class="task-checkbox"></span>
-                            <div class="task-details">
-                                <strong>Complete college assignment</strong>
-                                <span>College · Medium priority</span>
-                            </div>
-                            <span class="task-status status-pending">Pending</span>
-                        </div>
-
-                        <div class="task-item">
-                            <span class="task-checkbox"></span>
-                            <div class="task-details">
-                                <strong>Work on Flow Space</strong>
-                                <span>Project · High priority</span>
-                            </div>
-                            <span class="task-status status-pending">Pending</span>
-                        </div>
+                    <div class="task-list" id="dashboard-today-list">
 
                     </div>
 
