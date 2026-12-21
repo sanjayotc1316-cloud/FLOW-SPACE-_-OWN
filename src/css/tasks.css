@@ -341,7 +341,6 @@
     display: flex;
     align-items: center;
     gap: 24px;
-    overflow-x: auto;
     border-bottom: 1px solid #E8E9EB;
 }
 

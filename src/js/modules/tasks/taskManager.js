@@ -1,4 +1,6 @@
 export let tasks = new Array
+let selectedTab = "all";
+
 
 export function renderTasks() {
     return `
@@ -241,6 +243,34 @@ export function renderTasks() {
 
 
 export function taskInitial(){
+
+    const todayTab = document.querySelector('[data-filter = "today"]');
+    const upcomingTab = document.querySelector('[data-filter = "upcoming"]');
+    const completedTab = document.querySelector('[data-filter = "completed"]');
+    const allTab = document.querySelector('[data-filter = "all"]')
+
+    // Tab filter
+
+    allTab.addEventListener('click',function(){
+        selectedTab = "all";
+        renderTasksList();
+    })
+
+    todayTab.addEventListener('click',function(){
+        selectedTab = "today";
+        renderTasksList();
+    })
+
+    upcomingTab.addEventListener('click',function(){
+        selectedTab = "upcoming"
+        renderTasksList();
+    })
+
+    completedTab.addEventListener('click',function(){
+        selectedTab = "completed"
+        renderTasksList();
+    })
+
     let taskForm = document.querySelector("#task-form");
 
     let priorityFilter = document.querySelector("#priority-filter")
@@ -261,7 +291,7 @@ export function taskInitial(){
     let addTaskButton = document.querySelector(".add-task-button");
     addTaskButton.addEventListener('click',function(){
         document.querySelector("#add-task-section").scrollIntoView({
-            behaviour: "smooth",
+            behavior: "smooth",
             block: "start"
         })
     })
@@ -297,6 +327,13 @@ export function taskInitial(){
 }
 
 function renderTasksList(){
+
+    let currentDate = new Date();
+    let year = currentDate.getFullYear();
+    let month = (currentDate.getMonth() + 1).toString().padStart(2,"0");
+    let day = (currentDate.getDate()).toString().padStart(2,"0");
+    let today = `${year}-${month}-${day}`;
+
     let tasksList = document.querySelector("#tasks-list")
 
     tasksList.innerHTML = "";
@@ -328,6 +365,29 @@ function renderTasksList(){
         let description = task.description.toLowerCase();
 
         return title.includes(searchValue.toLowerCase()) || description.includes(searchValue.toLowerCase());
+    })
+
+    let tabs = document.querySelectorAll('.task-filter')
+
+    tabs.forEach(function(tab){
+        tab.classList.remove('active');
+
+        if(tab.dataset.filter === selectedTab){
+            tab.classList.add('active');
+        }
+    })
+
+    filteredTasks = filteredTasks.filter(function(task){
+        if(selectedTab === "completed"){
+            return task.status === "Completed"
+        }
+        else if(selectedTab === "today"){
+            return task.dueDate === today;
+        }
+        else if(selectedTab === "upcoming"){
+            return task.dueDate > today && task.status !== "Completed";
+        }
+        return true;
     })
 
     filteredTasks.forEach(function(task){
