@@ -71,13 +71,13 @@ export function renderTasks() {
                             type="text"
                             id="task-title"
                             placeholder="What needs to be done?"
-                        >
+                        required>
                     </div>
 
                     <div class="form-group">
                         <label for="task-category">Category</label>
-                        <select id="task-category">
-                            <option value="">Select category</option>
+                        <select id="task-category" required>
+                            <option value="" disabled selected>Select category</option>
                             <option value="College">College</option>
                             <option value="Learning">Learning</option>
                             <option value="Project">Project</option>
@@ -88,8 +88,8 @@ export function renderTasks() {
 
                     <div class="form-group">
                         <label for="task-priority">Priority</label>
-                        <select id="task-priority">
-                            <option value="">Select priority</option>
+                        <select id="task-priority" required>
+                            <option value="" disabled selected>Select priority</option>
                             <option value="High">High</option>
                             <option value="Medium">Medium</option>
                             <option value="Low">Low</option>
@@ -141,8 +141,6 @@ export function renderTasks() {
                         <h2>All tasks</h2>
                         <p>Manage and track your daily activities.</p>
                     </div>
-
-                    <span class="task-count-label" id="task-count-label">12 tasks</span>
 
                 </div>
 
@@ -299,7 +297,11 @@ export function taskInitial(){
     taskForm.addEventListener('submit', function(event){
         event.preventDefault();
 
-        const title = document.querySelector("#task-title").value
+        const title = document.querySelector("#task-title").value.trim()
+        if(title === ""){
+             alert("Enter a valid task name.");
+            return;
+        }
         const category = document.querySelector("#task-category").value
         const priority = document.querySelector("#task-priority").value
         const dueDate = document.querySelector("#task-due-date").value
@@ -533,7 +535,6 @@ function updateCount(){
     let totalTaskCount = tasks.length;
     document.querySelector("#total-tasks").textContent = totalTaskCount
     document.querySelector("#all-tasks-count").textContent = totalTaskCount
-    document.querySelector("#task-count-label").textContent = totalTaskCount
 
     let completedCount = tasks.filter(function(task){
         return task.status === "Completed"

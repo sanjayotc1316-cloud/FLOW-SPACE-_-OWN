@@ -49,7 +49,7 @@ export function renderTodayTasks(){
 
         let taskHTML = `
                         <div class="task-item">
-                            <span class="task-checkbox managed-task-check ${isCompleted ? 'completed-check' : ''} "data-id="${task.id}">
+                            <span class="task-checkbox managed-task-check ${isCompleted ? 'completed-check' : ''}" data-id="${task.id}">
                                 ${isCompleted ? '✓' : ''}
                             </span>
                             <span class="task-status ${isCompleted ? 'status-completed' : 'status-pending'}">
@@ -94,6 +94,96 @@ export function renderTodayTasks(){
 
 }
 
+export function renderUpcomingTasks(){
+    let upcomingList = document.querySelector("#dashboard-upcoming-list")
+
+    let currentDate = new Date;
+    let year = currentDate.getFullYear();
+    let month = (currentDate.getMonth() + 1).toString().padStart(2,"0");
+    let day = (currentDate.getDate()).toString().padStart(2,"0");
+
+    let todayDate = `${year}-${month}-${day}`;
+
+    let upcomingTasks = tasks.filter(function(task){
+        return task.dueDate > todayDate && task.status !== "Completed"
+    })
+
+    upcomingTasks.sort(function(a,b){
+        return a.dueDate.localeCompare(b.dueDate);
+    })
+
+    upcomingList.innerHTML = "";
+
+    if(upcomingTasks.length === 0){
+        upcomingList.innerHTML = `
+        <div class="dashboard-empty-state">
+            <strong>No upcoming tasks</strong>
+            <p>You have no tasks scheduled for the upcoming days.</p>
+        </div>
+        `;
+
+        return;
+    }
+
+    upcomingTasks.forEach(function(task){
+        let taskDate = new Date(task.dueDate + "T00:00:00");
+        let day = taskDate.getDate();
+        let month = taskDate.toLocaleString("en-US", {
+            month: "short"
+        }).toUpperCase();
+
+        let priorityClass = "";
+        if(task.priority === "High"){
+            priorityClass = "priority-high"
+        }
+        else if(task.priority === "Medium"){
+            priorityClass = "priority-medium"
+        }
+        else{
+            priorityClass = "priority-low"
+        }
+
+        let taskHTML = `
+    <div class="upcoming-item">
+
+        <div class="upcoming-date">
+            <strong>${day}</strong>
+            <span>${month}</span>
+        </div>
+
+        <div class="upcoming-details">
+            <strong>${task.title}</strong>
+            <span>${task.category}</span>
+        </div>
+
+        <span class="priority-dot ${priorityClass}"></span>
+
+    </div>
+    `;
+            
+    upcomingList.innerHTML += taskHTML;
+
+    })
+
+}
+
+function getGreeting(){
+
+    let currentHour = new Date().getHours();
+
+    if(currentHour < 12){
+        return "Good Morning!";
+    }
+    else if(currentHour < 17){
+        return "Good Afternoon!";
+    }
+    else if(currentHour < 21){
+        return "Good Evening!";
+    }
+    else{
+        return "Good Night!";
+    }
+}
 
 export function renderDashboard() {
     return `
@@ -104,7 +194,7 @@ export function renderDashboard() {
 
                 <div>
                     <span class="welcome-date">YOUR PERSONAL WORKSPACE</span>
-                    <h1>Good morning! <span>👋</span></h1>
+                    <h1>${getGreeting()} <span>👋</span></h1>
                     <p>Let's make today productive.</p>
                 </div>
 
@@ -227,77 +317,16 @@ export function renderDashboard() {
                         <a href="/tasks" class="text-link">View all →</a>
                     </div>
 
-                    <div class="upcoming-list">
-
-                        <div class="upcoming-item">
-                            <div class="upcoming-date">
-                                <strong>15</strong>
-                                <span>DEC</span>
-                            </div>
-                            <div class="upcoming-details">
-                                <strong>Mathematics assignment</strong>
-                                <span>College work</span>
-                            </div>
-                            <span class="priority-dot priority-high"></span>
-                        </div>
-
-                        <div class="upcoming-item">
-                            <div class="upcoming-date">
-                                <strong>17</strong>
-                                <span>DEC</span>
-                            </div>
-                            <div class="upcoming-details">
-                                <strong>Project review</strong>
-                                <span>Flow Space</span>
-                            </div>
-                            <span class="priority-dot priority-medium"></span>
-                        </div>
-
-                        <div class="upcoming-item">
-                            <div class="upcoming-date">
-                                <strong>19</strong>
-                                <span>DEC</span>
-                            </div>
-                            <div class="upcoming-details">
-                                <strong>Complete assignment</strong>
-                                <span>Personal</span>
-                            </div>
-                            <span class="priority-dot priority-low"></span>
-                        </div>
+                    <div class="upcoming-list" id="dashboard-upcoming-list">
 
                     </div>
 
-                </div>
+                    </div>
 
             </section>
 
-            <!-- WEEKLY PROGRESS -->
-            <section class="content-panel weekly-panel">
+            </div>
 
-                <div class="panel-heading">
-                    <div>
-                        <h2>Weekly Progress</h2>
-                        <p>Your task completion overview.</p>
-                    </div>
-
-                    <span class="weekly-period">This week</span>
-                </div>
-
-                <div class="progress-content">
-
-                    <div class="progress-summary">
-                        <h3>70<span>%</span></h3>
-                        <p>Tasks completed this week</p>
-                    </div>
-
-                    <div class="progress-track">
-                        <div class="progress-fill"></div>
-                    </div>
-
-                </div>
-
-            </section>
-
-        </div>
+            
     `;
 }
