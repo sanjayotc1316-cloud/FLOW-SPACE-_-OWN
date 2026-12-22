@@ -32,13 +32,24 @@ export function renderTodayTasks(){
 
     todayList.innerHTML = "";
 
+    if(todayTasks.length === 0){
+        
+       todayList.innerHTML = `
+    <div class="dashboard-empty-state">
+        <strong>No tasks for today</strong>
+        <p>You have no tasks scheduled for today.</p>
+    </div>
+        `;
+        return;
+    }
+
     todayTasks.forEach(function(task){
 
         let isCompleted = task.status === "Completed";
 
         let taskHTML = `
                         <div class="task-item">
-                            <span class="task-checkbox ${isCompleted ? 'completed-checkbox' : ''}" data-id="${task.id}">
+                            <span class="task-checkbox managed-task-check ${isCompleted ? 'completed-check' : ''} "data-id="${task.id}">
                                 ${isCompleted ? '✓' : ''}
                             </span>
                             <span class="task-status ${isCompleted ? 'status-completed' : 'status-pending'}">
@@ -55,7 +66,7 @@ export function renderTodayTasks(){
     todayList.innerHTML += taskHTML;
     })
 
-    todayList.addEventListener('click',function(event){
+    todayList.onclick = function(event){
         let checkBox = event.target.closest('.task-checkbox')
 
         if(checkBox === null){
@@ -66,7 +77,19 @@ export function renderTodayTasks(){
         let selectedTask = tasks.find(function(task){
             return task.id === taskId;
         });
-    })
+
+        if(!selectedTask){
+            return;
+        }
+        else{
+            selectedTask.status = selectedTask.status === "Completed" ?
+            "Pending":
+            "Completed";
+
+            renderTodayTasks();
+            updateDashboardCount();
+        }
+    };
  
 
 }
