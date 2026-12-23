@@ -1,4 +1,5 @@
 import { saveSettings,loadSettings } from "../../storage/settingsStorage";
+import flowSpaceLogo from "../../../assets/Favicon.png";
 
 
 export function renderSettings() {
@@ -88,9 +89,9 @@ export function renderSettings() {
 
                 <!-- 6. ABOUT -->
                 <section class="settings-card" id="about-settings">
-                    <img src="/src/assets/Favicon.png"
-                        alt="Flow Space logo"
-                        class="about-logo">
+                    <img src="${flowSpaceLogo}"
+     alt="Flow Space logo"
+     class="about-logo">
 
                     <h2>Flow Space</h2>
                     <span>Version 1.0.0</span>
