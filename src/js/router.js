@@ -5,6 +5,7 @@ import { renderTasks } from './modules/tasks/taskManager.js';
 import { taskInitial } from './modules/tasks/taskManager.js';
 import { renderTodayTasks } from './modules/dashboard/dashboard.js';
 import { renderUpcomingTasks } from './modules/dashboard/dashboard.js';
+import { renderDashboardSkeleton,renderTasksSkeleton } from './modules/skeleton/skeletonLoader.js';
 
 function renderPage(path) {
 
@@ -19,15 +20,27 @@ function renderPage(path) {
     const isTasksPage = path === '/tasks' || path === '/tasks/';
 
     // Render the correct page
-    if (isTasksPage) {
-        pageContent.innerHTML = renderTasks();
-        taskInitial();
-    } else {
-        pageContent.innerHTML = renderDashboard();
-        updateDashboardCount();
-        renderTodayTasks();
-        renderUpcomingTasks();
-    }
+    // Display the skeleton
+pageContent.setAttribute("aria-busy", "true");
+
+if (isTasksPage) {
+    pageContent.innerHTML = renderTasksSkeleton();
+} else {
+    pageContent.innerHTML = renderDashboardSkeleton();
+}
+
+// Render the actual page
+if (isTasksPage) {
+    pageContent.innerHTML = renderTasks();
+    taskInitial();
+} else {
+    pageContent.innerHTML = renderDashboard();
+    updateDashboardCount();
+    renderTodayTasks();
+    renderUpcomingTasks();
+}
+
+pageContent.setAttribute("aria-busy", "false");
 
     // Update breadcrumb
     if (breadcrumb) {
@@ -86,7 +99,7 @@ export function navigateTo(path) {
 export function initializeRouter() {
 
     // Render the initial page
-    navigateTo(window.location.pathname);
+    renderPage(window.location.pathname);
 
     // Handle internal navigation
     document.addEventListener('click', function (event) {

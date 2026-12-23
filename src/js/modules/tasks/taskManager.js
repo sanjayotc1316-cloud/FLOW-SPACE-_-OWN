@@ -1,4 +1,7 @@
-export let tasks = new Array
+import { saveTasks } from "../../storage/taskStorage";
+import { loadTasks } from "../../storage/taskStorage";
+
+export let tasks = loadTasks()
 let selectedTab = "all";
 
 
@@ -319,6 +322,7 @@ export function taskInitial(){
         }
 
         tasks.push(Tasks);
+        saveTasks(tasks);
         taskForm.reset();
         renderTasksList();
         
@@ -502,10 +506,12 @@ function handleTaskCompletion(){
 
             if(selectedTask.status === "Pending"){
                 selectedTask.status = "Completed"
+                saveTasks(tasks);
                 renderTasksList();
             }
             else if(selectedTask.status === "Completed"){
                 selectedTask.status = "Pending"
+                saveTasks(tasks);
                 renderTasksList();
             }
         }
@@ -524,7 +530,7 @@ function handleTaskDeletion(){
             tasks = tasks.filter(function(task){
             return task.id !== delId;
         })
-
+            saveTasks(tasks);
             renderTasksList();
         }
         

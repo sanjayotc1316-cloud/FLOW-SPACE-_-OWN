@@ -1,5 +1,21 @@
-
 import { initializeRouter } from './js/router.js';
+
+import {
+    renderDashboardSkeleton,
+    renderTasksSkeleton
+} from './js/modules/skeleton/skeletonLoader.js';
+
+const pageContent = document.getElementById('page-content');
+
+const isTasksPage =
+    window.location.pathname === '/tasks' ||
+    window.location.pathname === '/tasks/';
+
+if (isTasksPage) {
+    pageContent.innerHTML = renderTasksSkeleton();
+} else {
+    pageContent.innerHTML = renderDashboardSkeleton();
+}
 
 document.addEventListener('DOMContentLoaded', function () {
 
