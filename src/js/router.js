@@ -1,11 +1,22 @@
+import {
+    renderDashboard,
+    updateDashboardCount,
+    renderTodayTasks,
+    renderUpcomingTasks
+} from './modules/dashboard/dashboard.js';
 
-import { renderDashboard } from './modules/dashboard/dashboard.js';
-import { updateDashboardCount } from './modules/dashboard/dashboard.js';
-import { renderTasks } from './modules/tasks/taskManager.js';
-import { taskInitial } from './modules/tasks/taskManager.js';
-import { renderTodayTasks } from './modules/dashboard/dashboard.js';
-import { renderUpcomingTasks } from './modules/dashboard/dashboard.js';
-import { renderDashboardSkeleton,renderTasksSkeleton } from './modules/skeleton/skeletonLoader.js';
+import {
+    renderTasks,
+    taskInitial
+} from './modules/tasks/taskManager.js';
+
+import { renderSettings,initializeSettings } from './modules/settings/settingsManager.js';
+
+import {
+    renderDashboardSkeleton,
+    renderTasksSkeleton
+} from './modules/skeleton/skeletonLoader.js';
+
 
 function renderPage(path) {
 
@@ -18,46 +29,57 @@ function renderPage(path) {
     }
 
     const isTasksPage = path === '/tasks' || path === '/tasks/';
+    const isSettingsPage = path === '/settings' || path === '/settings/';
 
-    // Render the correct page
-    // Display the skeleton
-pageContent.setAttribute("aria-busy", "true");
+    pageContent.setAttribute('aria-busy', 'true');
 
-if (isTasksPage) {
-    pageContent.innerHTML = renderTasksSkeleton();
-} else {
-    pageContent.innerHTML = renderDashboardSkeleton();
-}
+    // Render the appropriate page
+    if (isSettingsPage) {
 
-// Render the actual page
-if (isTasksPage) {
-    pageContent.innerHTML = renderTasks();
-    taskInitial();
-} else {
-    pageContent.innerHTML = renderDashboard();
-    updateDashboardCount();
-    renderTodayTasks();
-    renderUpcomingTasks();
-}
+        pageContent.innerHTML = renderSettings();
+        initializeSettings();
 
-pageContent.setAttribute("aria-busy", "false");
+    } else if (isTasksPage) {
+
+        pageContent.innerHTML = renderTasks();
+        taskInitial();
+
+    } else {
+
+        pageContent.innerHTML = renderDashboard();
+        updateDashboardCount();
+        renderTodayTasks();
+        renderUpcomingTasks();
+
+    }
+
+    pageContent.setAttribute('aria-busy', 'false');
+
+    // Determine the active route
+    let activePath = '/';
+    let pageTitle = 'Dashboard';
+
+    if (isTasksPage) {
+        activePath = '/tasks';
+        pageTitle = 'My Tasks';
+    }
+
+    if (isSettingsPage) {
+        activePath = '/settings';
+        pageTitle = 'Settings';
+    }
 
     // Update breadcrumb
     if (breadcrumb) {
-        breadcrumb.textContent = isTasksPage ? 'My Tasks' : 'Dashboard';
+        breadcrumb.textContent = pageTitle;
     }
 
-    // Update desktop sidebar navigation
-    document.querySelectorAll('.sidebar-nav .nav-link').forEach(function (link) {
+    // Update desktop navigation
+    document.querySelectorAll('.sidebar .nav-link').forEach(function (link) {
 
         const linkPath = new URL(link.href).pathname;
 
-        link.classList.toggle(
-            'active',
-            isTasksPage
-                ? linkPath === '/tasks'
-                : linkPath === '/'
-        );
+        link.classList.toggle('active', linkPath === activePath);
 
     });
 
@@ -66,17 +88,11 @@ pageContent.setAttribute("aria-busy", "false");
 
         const linkPath = new URL(link.href).pathname;
 
-        link.classList.toggle(
-            'active',
-            isTasksPage
-                ? linkPath === '/tasks'
-                : linkPath === '/'
-        );
+        link.classList.toggle('active', linkPath === activePath);
 
     });
 
 }
-
 
 
 export function navigateTo(path) {
@@ -98,10 +114,8 @@ export function navigateTo(path) {
 
 export function initializeRouter() {
 
-    // Render the initial page
     renderPage(window.location.pathname);
 
-    // Handle internal navigation
     document.addEventListener('click', function (event) {
 
         const link = event.target.closest('a');
@@ -110,14 +124,18 @@ export function initializeRouter() {
 
         const url = new URL(link.href);
 
-        // Ignore external links
         if (url.origin !== window.location.origin) return;
 
-        // Ignore links that open in another tab or download files
         if (link.target || link.hasAttribute('download')) return;
 
-        // Only handle supported routes
-        if (!['/', '/index.html', '/tasks', '/tasks/'].includes(url.pathname)) {
+        if (![
+            '/',
+            '/index.html',
+            '/tasks',
+            '/tasks/',
+            '/settings',
+            '/settings/'
+        ].includes(url.pathname)) {
             return;
         }
 
@@ -133,7 +151,6 @@ export function initializeRouter() {
 
     });
 
-    // Handle browser Back and Forward
     window.addEventListener('popstate', function () {
         navigateTo(window.location.pathname);
     });

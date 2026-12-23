@@ -1,0 +1,226 @@
+/* SETTINGS PAGE */
+
+.settings-content {
+    padding-bottom: 40px;
+}
+
+.settings-welcome {
+    margin-bottom: 28px;
+}
+
+.settings-welcome h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.settings-welcome p {
+    color: #6b7280;
+    font-size: 15px;
+}
+
+/* SETTINGS GRID */
+
+.settings-sections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+/* SETTINGS CARDS */
+
+.settings-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.settings-card h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 21px;
+    margin: 0 0 8px;
+}
+
+.settings-card p {
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* LABELS */
+
+.settings-card label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+/* INPUTS AND SELECT */
+
+.settings-card input[type="text"],
+.settings-card select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 14px;
+    background: #f9fafb;
+    margin-bottom: 16px;
+    outline: none;
+}
+
+.settings-card input:focus,
+.settings-card select:focus {
+    border-color: #E88945;
+}
+
+/* NOTIFICATION CHECKBOXES */
+
+#notification-settings label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+#notification-settings input[type="checkbox"] {
+    appearance: none;
+    display: grid;
+    place-content: center;
+    flex-shrink: 0;
+
+    box-sizing: border-box;
+    width: 19px;
+    height: 19px;
+    margin: 0;
+
+    border: 1.5px solid #D8DCE0;
+    border-radius: 6px;
+    background: transparent;
+    color: #FFFFFF;
+
+    cursor: pointer;
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.2s ease,
+        box-shadow 0.25s ease;
+}
+
+#notification-settings input[type="checkbox"]:hover {
+    transform: scale(1.08);
+    border-color: #E88945;
+}
+
+#notification-settings input[type="checkbox"]:active {
+    transform: scale(0.88);
+}
+
+#notification-settings input[type="checkbox"]:checked {
+    border-color: #E88945;
+    background: #E88945;
+    box-shadow: 0 0 0 4px rgba(232, 137, 69, 0.12);
+    animation: checkboxPop 0.3s ease;
+}
+
+#notification-settings input[type="checkbox"]:checked::after {
+    content: "";
+    width: 5px;
+    height: 9px;
+    border: solid #FFFFFF;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+#notification-settings input[type="checkbox"]:focus-visible {
+    outline: 2px solid #E88945;
+    outline-offset: 3px;
+}
+
+/* BUTTONS */
+
+.settings-card button {
+    background: #E88945;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 18px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.settings-card button:hover {
+    background: #D97532;
+}
+
+/* DATA MANAGEMENT */
+
+#data-settings button {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+}
+
+#delete-all-tasks {
+    background: #dc2626;
+}
+
+#delete-all-tasks:hover {
+    background: #b91c1c;
+}
+
+#reset-settings {
+    background: #6b7280;
+}
+
+#reset-settings:hover {
+    background: #4b5563;
+}
+
+/* ABOUT FLOW SPACE */
+
+.about-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+#about-settings span {
+    display: inline-block;
+    background: #FFF1E6;
+    color: #D97532;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .settings-sections {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .settings-card {
+        padding: 18px;
+    }
+
+    .settings-welcome h1 {
+        font-size: 26px;
+    }
+
+}

@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="/src/css/tasks.css">
     <link rel="stylesheet" href="/src/css/skeleton.css">
     <link rel="stylesheet" href="/src/css/transition.css">
+    <link rel="stylesheet" href="/src/css/settings.css">
 
     <style>
         @view-transition {
@@ -128,7 +129,7 @@
 
             <div class="sidebar-footer">
 
-                <a href="#" class="nav-link">
+                <a href="/settings" class="nav-link">
                     <svg viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="1.8">
                         <circle cx="12" cy="12" r="3" />
@@ -138,12 +139,12 @@
                 </a>
 
                 <div class="sidebar-profile">
-                    <div class="avatar">S</div>
-                    <div class="profile-info">
-                        <strong>Student</strong>
-                        <span>Personal workspace</span>
-                    </div>
-                </div>
+    <div class="avatar" id="sidebar-avatar">S</div>
+    <div class="profile-info">
+        <strong id="sidebar-name">Student</strong>
+        <span>Personal workspace</span>
+    </div>
+</div>
 
             </div>
 
@@ -193,7 +194,7 @@
                         <span class="notification-dot"></span>
                     </button>
 
-                    <div class="topbar-avatar">S</div>
+                    <div class="topbar-avatar" id="topbar-avatar">S</div>
 
                 </div>
 
@@ -225,10 +226,10 @@
                 <span>Notes</span>
             </a>
 
-            <a href="#" class="mobile-nav-link">
-                <span class="mobile-nav-icon">◉</span>
-                <span>Profile</span>
-            </a>
+            <a href="/settings" class="mobile-nav-link">
+    <span class="mobile-nav-icon">⚙</span>
+    <span>Settings</span>
+</a>
 
         </nav>
 

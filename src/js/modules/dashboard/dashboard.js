@@ -1,4 +1,5 @@
 import { tasks } from "../tasks/taskManager";
+import { loadSettings } from "../../storage/settingsStorage";
 
 export function updateDashboardCount(){
     let totalCount = tasks.length;
@@ -167,21 +168,23 @@ export function renderUpcomingTasks(){
 
 }
 
-function getGreeting(){
-
+function getGreeting() {
     let currentHour = new Date().getHours();
 
+    let settings = loadSettings("flowSpaceSettings");
+    let name = settings.displayName.trim() || "Student";
+
     if(currentHour < 12){
-        return "Good Morning!";
+        return `Good Morning, ${name}!`;
     }
     else if(currentHour < 17){
-        return "Good Afternoon!";
+        return `Good Afternoon, ${name}!`;
     }
     else if(currentHour < 21){
-        return "Good Evening!";
+        return `Good Evening, ${name}!`;
     }
     else{
-        return "Good Night!";
+        return `Good Night, ${name}!`;
     }
 }
 
