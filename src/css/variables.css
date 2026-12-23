@@ -55,4 +55,51 @@
 
     /* Transitions */
     --transition: 0.25s ease;
+
+    --scrollbar-track: #F7F3EF;
+
+    color-scheme: light;
+}
+
+/* =========================================
+   DARK THEME
+========================================= */
+
+[data-theme="dark"] {
+
+    /* Backgrounds */
+    --bg-primary: #17191D;
+    --bg-surface: #22252B;
+    --bg-soft: #30251E;
+
+    /* Orange accent */
+    --accent-primary: #E88945;
+    --accent-hover: #F09B5D;
+    --accent-light: #3D2B20;
+    --accent-text: #FFAB70;
+
+    /* Text */
+    --text-primary: #F1F3F5;
+    --text-secondary: #B4BAC3;
+    --text-muted: #858B95;
+
+    /* Borders */
+    --border-color: #363A42;
+
+    /* Status */
+    --success: #55B88A;
+    --success-light: #20372D;
+
+    --warning: #E8AF55;
+    --warning-light: #3D3020;
+
+    --danger: #EF7772;
+    --danger-light: #402626;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+
+    color-scheme: dark;
+
+    --scrollbar-track: #22252B;
 }

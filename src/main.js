@@ -4,7 +4,7 @@ import {
     renderDashboardSkeleton,
     renderTasksSkeleton
 } from './js/modules/skeleton/skeletonLoader.js';
-import { updateProfile } from './js/modules/settings/settingsManager.js';
+import { applyTheme, updateProfile } from './js/modules/settings/settingsManager.js';
 
 const pageContent = document.getElementById('page-content');
 
@@ -22,8 +22,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     console.log('Flow Space initialized!');
 
-    
-        initializeRouter();
+        applyTheme();
+        setTimeout(function(){
+            initializeRouter();
+        },3000)
         updateProfile();
 
 });

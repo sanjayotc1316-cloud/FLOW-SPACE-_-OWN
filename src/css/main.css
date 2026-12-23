@@ -20,18 +20,18 @@ html {
 .dashboard-empty-state {
     text-align: center;
     padding: 30px 15px;
-    background-color: #FFF1E6;
-    border: 1px dashed #E88945;
+    background-color: var(--accent-light);
+    border: 1px dashed var(--accent-primary);
     border-radius: 12px;
 }
 
 .dashboard-empty-state strong {
-    color: #333;
+    color: var(--text-primary);
     font-size: 16px;
 }
 
 .dashboard-empty-state p {
-    color: #777;
+    color: var(--text-secondary);
     font-size: 14px;
     margin-top: 6px;
 }

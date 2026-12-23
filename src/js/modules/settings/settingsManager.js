@@ -109,6 +109,7 @@ export function renderSettings() {
 export function initializeSettings(){
     let displayName = document.querySelector("#display-name")
     let saveName = document.querySelector("#save-general")
+    let themeSelect = document.querySelector("#theme-select")
     
     saveName.addEventListener('click',function(){
         let settings = loadSettings("flowSpaceSettings")
@@ -117,6 +118,17 @@ export function initializeSettings(){
         saveSettings("flowSpaceSettings",settings)
         updateProfile();
     })
+
+    let settings = loadSettings("flowSpaceSettings")
+    themeSelect.value = settings.theme || "system"
+
+    themeSelect.addEventListener('change',function(){
+       settings =  loadSettings("flowSpaceSettings")
+       settings.theme = themeSelect.value
+       saveSettings("flowSpaceSettings",settings);
+       applyTheme();
+    })
+
 }
 
 export function updateProfile() {
@@ -128,4 +140,16 @@ export function updateProfile() {
     document.querySelector("#sidebar-name").textContent = name
     document.querySelector("#sidebar-avatar").textContent = initial
     document.querySelector("#topbar-avatar").textContent = initial
+}
+
+export function applyTheme(){
+    let settings = loadSettings("flowSpaceSettings")
+    let theme = settings.theme || "system"
+
+    if(theme === "system"){
+        let systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches
+
+        theme = systemDark ? "dark" : "light"
+    }
+    document.documentElement.setAttribute("data-theme",theme)
 }

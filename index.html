@@ -8,6 +8,30 @@
     <meta name="theme-color" content="#F8F9FA">
     <meta name="description" content="Flow Space - Your personal productivity workspace">
 
+    <script>
+    (function () {
+        const settings = JSON.parse(
+            localStorage.getItem("flowSpaceSettings")
+        );
+
+        let theme = settings?.theme || "system";
+
+        if (theme === "system") {
+            const systemDark = window.matchMedia(
+                "(prefers-color-scheme: dark)"
+            ).matches;
+
+            theme = systemDark ? "dark" : "light";
+        }
+
+        document.documentElement.setAttribute("data-theme", theme);
+
+        document.documentElement.style.colorScheme = theme;
+        document.documentElement.style.backgroundColor =
+            theme === "dark" ? "#17191D" : "#F8F9FA";
+    })();
+</script>
+
     <title>Dashboard | Flow Space</title>
     <link rel="icon" type="image/png" href="/src/assets/Favicon.png">
 

@@ -1,8 +1,12 @@
-/* SETTINGS PAGE */
+/* =========================================
+   FLOW SPACE - SETTINGS PAGE
+========================================= */
 
 .settings-content {
     padding-bottom: 40px;
 }
+
+/* PAGE HEADING */
 
 .settings-welcome {
     margin-bottom: 28px;
@@ -12,10 +16,11 @@
     font-family: 'Syne', sans-serif;
     font-size: 32px;
     margin: 8px 0;
+    color: var(--text-primary);
 }
 
 .settings-welcome p {
-    color: #6b7280;
+    color: var(--text-secondary);
     font-size: 15px;
 }
 
@@ -31,21 +36,22 @@
 /* SETTINGS CARDS */
 
 .settings-card {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
     border-radius: 18px;
     padding: 24px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    box-shadow: var(--shadow-sm);
 }
 
 .settings-card h2 {
     font-family: 'Syne', sans-serif;
     font-size: 21px;
     margin: 0 0 8px;
+    color: var(--text-primary);
 }
 
 .settings-card p {
-    color: #6b7280;
+    color: var(--text-secondary);
     font-size: 14px;
     line-height: 1.6;
     margin-bottom: 20px;
@@ -58,6 +64,7 @@
     font-size: 14px;
     font-weight: 500;
     margin-bottom: 10px;
+    color: var(--text-primary);
 }
 
 /* INPUTS AND SELECT */
@@ -67,18 +74,35 @@
     width: 100%;
     box-sizing: border-box;
     padding: 12px 14px;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--border-color);
     border-radius: 10px;
     font: inherit;
     font-size: 14px;
-    background: #f9fafb;
+    background: var(--bg-soft);
+    color: var(--text-primary);
     margin-bottom: 16px;
     outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.settings-card input::placeholder {
+    color: var(--text-muted);
 }
 
 .settings-card input:focus,
 .settings-card select:focus {
-    border-color: #E88945;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(232, 137, 69, 0.12);
+}
+
+/* SELECT OPTIONS */
+
+.settings-card select option {
+    background: var(--bg-surface);
+    color: var(--text-primary);
 }
 
 /* NOTIFICATION CHECKBOXES */
@@ -101,7 +125,7 @@
     height: 19px;
     margin: 0;
 
-    border: 1.5px solid #D8DCE0;
+    border: 1.5px solid var(--border-color);
     border-radius: 6px;
     background: transparent;
     color: #FFFFFF;
@@ -116,7 +140,7 @@
 
 #notification-settings input[type="checkbox"]:hover {
     transform: scale(1.08);
-    border-color: #E88945;
+    border-color: var(--accent-primary);
 }
 
 #notification-settings input[type="checkbox"]:active {
@@ -124,8 +148,8 @@
 }
 
 #notification-settings input[type="checkbox"]:checked {
-    border-color: #E88945;
-    background: #E88945;
+    border-color: var(--accent-primary);
+    background: var(--accent-primary);
     box-shadow: 0 0 0 4px rgba(232, 137, 69, 0.12);
     animation: checkboxPop 0.3s ease;
 }
@@ -140,15 +164,15 @@
 }
 
 #notification-settings input[type="checkbox"]:focus-visible {
-    outline: 2px solid #E88945;
+    outline: 2px solid var(--accent-primary);
     outline-offset: 3px;
 }
 
 /* BUTTONS */
 
 .settings-card button {
-    background: #E88945;
-    color: #ffffff;
+    background: var(--accent-primary);
+    color: #FFFFFF;
     border: none;
     border-radius: 10px;
     padding: 11px 18px;
@@ -160,7 +184,7 @@
 }
 
 .settings-card button:hover {
-    background: #D97532;
+    background: var(--accent-hover);
 }
 
 /* DATA MANAGEMENT */
@@ -171,20 +195,26 @@
     margin-top: 10px;
 }
 
+/* DELETE ALL TASKS BUTTON */
+
 #delete-all-tasks {
-    background: #dc2626;
+    background: #DC2626;
+    color: #FFFFFF;
 }
 
 #delete-all-tasks:hover {
-    background: #b91c1c;
+    background: #B91C1C;
 }
 
+/* RESET SETTINGS BUTTON */
+
 #reset-settings {
-    background: #6b7280;
+    background: #6B7280;
+    color: #FFFFFF;
 }
 
 #reset-settings:hover {
-    background: #4b5563;
+    background: #4B5563;
 }
 
 /* ABOUT FLOW SPACE */
@@ -198,8 +228,8 @@
 
 #about-settings span {
     display: inline-block;
-    background: #FFF1E6;
-    color: #D97532;
+    background: var(--accent-light);
+    color: var(--accent-text);
     padding: 5px 12px;
     border-radius: 20px;
     font-size: 12px;
