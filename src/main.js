@@ -23,9 +23,7 @@ document.addEventListener('DOMContentLoaded', function () {
     console.log('Flow Space initialized!');
 
         applyTheme();
-        setTimeout(function(){
-            initializeRouter();
-        },3000)
+        initializeRouter();
         updateProfile();
 
 });
