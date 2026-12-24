@@ -1,5 +1,6 @@
 import { saveSettings,loadSettings } from "../../storage/settingsStorage";
 import flowSpaceLogo from "../../../assets/Favicon.png";
+import { exportPDF } from "../../services/pdfExport";
 
 
 export function renderSettings() {
@@ -130,7 +131,14 @@ export function initializeSettings(){
        applyTheme();
     })
 
-}
+    let exportPDFbtn = document.getElementById("export-pdf");
+
+        if(exportPDFbtn){
+            exportPDFbtn.addEventListener('click',function(){
+                exportPDF();
+            })
+        }
+    }
 
 export function updateProfile() {
     let settings = loadSettings("flowSpaceSettings")
@@ -154,3 +162,4 @@ export function applyTheme(){
     }
     document.documentElement.setAttribute("data-theme",theme)
 }
+
