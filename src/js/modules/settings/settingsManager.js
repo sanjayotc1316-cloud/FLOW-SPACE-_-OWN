@@ -1,16 +1,15 @@
-import { saveSettings,loadSettings } from "../../storage/settingsStorage";
+import { saveSettings, loadSettings, resetSettings, getDefaultSettings } from "../../storage/settingsStorage.js";
 import flowSpaceLogo from "../../../assets/Favicon.png";
-import { exportPDF } from "../../services/pdfExport";
-import { clearCompletedTasks } from "../../storage/taskStorage";
-import { clearAllTasks } from "../../storage/taskStorage";
-import { syncTasks } from "../tasks/taskManager";
-import { resetSettings } from "../../storage/settingsStorage";
-import { getDefaultSettings } from "../../storage/settingsStorage";
+import { exportPDF } from "../../services/pdfExport.js";
+import { clearCompletedTasks, clearAllTasks } from "../../storage/taskStorage.js";
+import { syncTasks } from "../tasks/taskManager.js";
+import { showConfirm } from "../../components/confirmModal.js";
 
 
 export function renderSettings() {
 
-    let settings = loadSettings("flowSpaceSettings")
+    let settings = loadSettings("flowSpaceSettings");
+
     return `
         <div class="dashboard-content settings-content">
 
@@ -28,6 +27,7 @@ export function renderSettings() {
                     <p>Personalize your workspace.</p>
 
                     <label for="display-name">Display Name</label>
+
                     <input type="text"
                         id="display-name"
                         placeholder="Enter your name"
@@ -42,6 +42,7 @@ export function renderSettings() {
                     <p>Customize your application theme.</p>
 
                     <label for="theme-select">Theme</label>
+
                     <select id="theme-select">
                         <option value="light">Light</option>
                         <option value="dark">Dark</option>
@@ -88,16 +89,25 @@ export function renderSettings() {
                     <h2>Data Management</h2>
                     <p>Manage your locally stored data.</p>
 
-                    <button id="clear-completed">Clear Completed Tasks</button>
-                    <button id="delete-all-tasks">Delete All Tasks</button>
-                    <button id="reset-settings">Reset Settings</button>
+                    <button id="clear-completed">
+                        Clear Completed Tasks
+                    </button>
+
+                    <button id="delete-all-tasks">
+                        Delete All Tasks
+                    </button>
+
+                    <button id="reset-settings">
+                        Reset Settings
+                    </button>
                 </section>
 
                 <!-- 6. ABOUT -->
                 <section class="settings-card" id="about-settings">
+
                     <img src="${flowSpaceLogo}"
-     alt="Flow Space logo"
-     class="about-logo">
+                         alt="Flow Space logo"
+                         class="about-logo">
 
                     <h2>Flow Space</h2>
                     <span>Version 1.0.0</span>
@@ -113,21 +123,41 @@ export function renderSettings() {
     `;
 }
 
-export function initializeSettings(){
-    let displayName = document.querySelector("#display-name")
-    let saveName = document.querySelector("#save-general")
-    let themeSelect = document.querySelector("#theme-select")
-    
-    saveName.addEventListener('click',function(){
-        let settings = loadSettings("flowSpaceSettings")
-        settings.displayName = displayName.value
 
-        saveSettings("flowSpaceSettings",settings)
+export function initializeSettings() {
+
+    let displayName = document.querySelector("#display-name");
+    let saveName = document.querySelector("#save-general");
+    let themeSelect = document.querySelector("#theme-select");
+
+    let settings = loadSettings("flowSpaceSettings");
+
+
+    saveName.addEventListener("click", function () {
+
+        let settings = loadSettings("flowSpaceSettings");
+
+        settings.displayName = displayName.value;
+
+        saveSettings("flowSpaceSettings", settings);
+
         updateProfile();
-    })
+    });
 
-    let settings = loadSettings("flowSpaceSettings")
-    themeSelect.value = settings.theme || "system"
+
+    themeSelect.value = settings.theme || "system";
+
+    themeSelect.addEventListener("change", function () {
+
+        settings = loadSettings("flowSpaceSettings");
+
+        settings.theme = themeSelect.value;
+
+        saveSettings("flowSpaceSettings", settings);
+
+        applyTheme();
+    });
+
 
     let notifications = document.getElementById("enable-notifications");
     let upcoming = document.getElementById("upcoming-reminders");
@@ -139,106 +169,150 @@ export function initializeSettings(){
     dueToday.checked = settings.dueTodayReminders;
     overdue.checked = settings.overdueReminders;
 
-    notifications.addEventListener('change', function(){
-    settings.notifications = notifications.checked;
-    saveSettings("flowSpaceSettings", settings);
+    notifications.addEventListener("change", function () {
+
+        settings.notifications = notifications.checked;
+
+        saveSettings("flowSpaceSettings", settings);
     });
 
-    upcoming.addEventListener('change', function(){
+    upcoming.addEventListener("change", function () {
+
         settings.upcomingReminders = upcoming.checked;
+
         saveSettings("flowSpaceSettings", settings);
     });
 
-    dueToday.addEventListener('change', function(){
+    dueToday.addEventListener("change", function () {
+
         settings.dueTodayReminders = dueToday.checked;
+
         saveSettings("flowSpaceSettings", settings);
     });
 
-    overdue.addEventListener('change', function(){
+    overdue.addEventListener("change", function () {
+
         settings.overdueReminders = overdue.checked;
+
         saveSettings("flowSpaceSettings", settings);
     });
 
-    themeSelect.addEventListener('change',function(){
-       settings =  loadSettings("flowSpaceSettings")
-       settings.theme = themeSelect.value
-       saveSettings("flowSpaceSettings",settings);
-       applyTheme();
-    })
 
     let exportPDFbtn = document.getElementById("export-pdf");
 
-        if(exportPDFbtn){
-            exportPDFbtn.addEventListener('click',function(){
-                exportPDF();
-            })
-        }
+    if (exportPDFbtn) {
 
+        exportPDFbtn.addEventListener("click", function () {
 
-        let clearCompletedBtn = document.getElementById("clear-completed");
-
-        clearCompletedBtn.addEventListener('click',function(){
-
-            let confirmed = confirm("Are you sure you want to clear all completed tasks? This action cannot be undone.");
-            console.log("Clear completed button clicked");
-            if(confirmed === true){
-                clearCompletedTasks();
-                syncTasks();
-            }
-        })
-
-        let clearAllTasksBtn = document.getElementById("delete-all-tasks");
-        clearAllTasksBtn.addEventListener('click',function(){
-            let confirmed = confirm("Are you sure you want to delete all tasks? This action cannot be undone.");
-            console.log("Clear all button clicked");
-            if(confirmed){
-                clearAllTasks();
-                syncTasks();
-            }
-        })
-
-        let resetSettingsBtn = document.getElementById("reset-settings");
-        resetSettingsBtn.addEventListener('click',function(){
-            let confirmed = confirm("Are you sure you want to reset all settings to their default values? Your tasks will not be deleted.");
-            if(confirmed){
-                resetSettings();
-
-                let settings = getDefaultSettings();
-
-                document.getElementById("enable-notifications").checked = settings.notifications;
-                document.getElementById("upcoming-reminders").checked = settings.upcomingReminders;
-                document.getElementById("due-today-reminders").checked = settings.dueTodayReminders;
-                document.getElementById("overdue-reminders").checked = settings.overdueReminders;
-
-                applyTheme();
-                updateProfile();
-
-                displayName.value = settings.displayName;
-                themeSelect.value = settings.theme;
-            }
-        })
+            exportPDF();
+        });
     }
+
+
+    let clearCompletedBtn = document.getElementById("clear-completed");
+
+    clearCompletedBtn.addEventListener("click", async function () {
+
+        let confirmed = await showConfirm({
+            title: "Clear Completed Tasks?",
+            message: "All completed tasks will be permanently removed from your Flow Space workspace. Your pending tasks will remain safe.",
+            confirmText: "Clear Completed",
+            cancelText: "Cancel"
+        });
+
+        if (confirmed) {
+
+            clearCompletedTasks();
+
+            syncTasks();
+        }
+    });
+
+
+    let clearAllTasksBtn = document.getElementById("delete-all-tasks");
+
+    clearAllTasksBtn.addEventListener("click", async function () {
+
+        let confirmed = await showConfirm({
+            title: "Delete All Tasks?",
+            message: "All pending and completed tasks will be permanently deleted from your Flow Space workspace. This action cannot be undone.",
+            confirmText: "Delete All Tasks",
+            cancelText: "Cancel"
+        });
+
+        if (confirmed) {
+
+            clearAllTasks();
+
+            syncTasks();
+        }
+    });
+
+
+
+    let resetSettingsBtn = document.getElementById("reset-settings");
+
+    resetSettingsBtn.addEventListener("click", async function () {
+
+        let confirmed = await showConfirm({
+            title: "Reset Settings?",
+            message: "Your Flow Space workspace preferences will be restored to their default values. Your tasks will not be deleted.",
+            confirmText: "Reset Settings",
+            cancelText: "Cancel"
+        });
+
+        if (confirmed) {
+
+            resetSettings();
+
+            settings = getDefaultSettings();
+
+            notifications.checked = settings.notifications;
+            upcoming.checked = settings.upcomingReminders;
+            dueToday.checked = settings.dueTodayReminders;
+            overdue.checked = settings.overdueReminders;
+
+            applyTheme();
+
+            updateProfile();
+
+            displayName.value = settings.displayName;
+            themeSelect.value = settings.theme;
+        }
+    });
+}
+
 
 export function updateProfile() {
-    let settings = loadSettings("flowSpaceSettings")
 
-    let name = settings.displayName.trim() || "Student"
-    let initial = name.charAt(0).toUpperCase()
+    let settings = loadSettings("flowSpaceSettings");
 
-    document.querySelector("#sidebar-name").textContent = name
-    document.querySelector("#sidebar-avatar").textContent = initial
-    document.querySelector("#topbar-avatar").textContent = initial
+    let name = settings.displayName.trim() || "Student";
+
+    let initial = name.charAt(0).toUpperCase();
+
+    document.querySelector("#sidebar-name").textContent = name;
+
+    document.querySelector("#sidebar-avatar").textContent = initial;
+
+    document.querySelector("#topbar-avatar").textContent = initial;
 }
 
-export function applyTheme(){
-    let settings = loadSettings("flowSpaceSettings")
-    let theme = settings.theme || "system"
 
-    if(theme === "system"){
-        let systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches
+export function applyTheme() {
 
-        theme = systemDark ? "dark" : "light"
+    let settings = loadSettings("flowSpaceSettings");
+
+    let theme = settings.theme || "system";
+
+    if (theme === "system") {
+
+        let systemDark = window.matchMedia(
+            "(prefers-color-scheme: dark)"
+        ).matches;
+
+        theme = systemDark ? "dark" : "light";
     }
-    document.documentElement.setAttribute("data-theme",theme)
-}
 
+    document.documentElement.setAttribute("data-theme", theme);
+}

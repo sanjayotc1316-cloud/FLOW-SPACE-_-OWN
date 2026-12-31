@@ -1,0 +1,168 @@
+.fs-confirm-overlay {
+    --confirm-bg: #ffffff;
+    --confirm-text: #30343b;
+    --confirm-muted: #737b83;
+    --confirm-border: #e2e5e9;
+    --confirm-icon-bg: #fff1e6;
+    --confirm-orange: #e88945;
+    --confirm-hover: #d97532;
+
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(5px);
+
+    animation: fsFadeIn 0.2s ease;
+}
+
+/* Dark theme */
+
+[data-theme="dark"] .fs-confirm-overlay,
+.fs-confirm-overlay[data-theme="dark"] {
+    --confirm-bg: #22252c;
+    --confirm-text: #f1f2f4;
+    --confirm-muted: #a5abb5;
+    --confirm-border: #414650;
+    --confirm-icon-bg: #493226;
+}
+
+/* Modal */
+
+.fs-confirm-modal {
+    width: 100%;
+    max-width: 420px;
+    box-sizing: border-box;
+
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid var(--confirm-border);
+
+    background: var(--confirm-bg);
+    color: var(--confirm-text);
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+
+    animation: fsModalIn 0.25s ease;
+}
+
+/* Icon */
+
+.fs-confirm-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+    background: var(--confirm-icon-bg);
+    color: var(--confirm-orange);
+
+    font-size: 26px;
+    font-weight: 700;
+
+    margin-bottom: 18px;
+}
+
+/* Heading */
+
+.fs-confirm-title {
+    font-family: "Syne", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+
+    color: var(--confirm-text);
+    margin: 0 0 10px;
+}
+
+/* Description */
+
+.fs-confirm-message {
+    font-family: "DM Sans", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+
+    color: var(--confirm-muted);
+    margin: 0 0 24px;
+}
+
+/* Buttons */
+
+.fs-confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+
+    padding-top: 18px;
+    border-top: 1px solid var(--confirm-border);
+}
+
+.fs-confirm-actions button {
+    padding: 10px 18px;
+    border-radius: 10px;
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fs-confirm-cancel {
+    background: transparent;
+    color: var(--confirm-text);
+    border: 1px solid var(--confirm-border);
+}
+
+.fs-confirm-cancel:hover {
+    background: var(--confirm-icon-bg);
+}
+
+.fs-confirm-submit {
+    background: var(--confirm-orange);
+    color: white;
+    border: 1px solid transparent;
+}
+
+.fs-confirm-submit:hover {
+    background: var(--confirm-hover);
+}
+
+/* Animations */
+
+@keyframes fsFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fsModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .fs-confirm-modal {
+        padding: 22px;
+    }
+}
