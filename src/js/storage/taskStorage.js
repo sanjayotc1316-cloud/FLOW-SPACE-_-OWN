@@ -12,3 +12,17 @@ export function loadTasks(){
 
     return tasks ?? [];
 }
+
+export function clearCompletedTasks(){
+    let tasks = loadTasks();
+
+    let remainingTasks = tasks.filter(function(task){
+        return task.status !== "Completed";
+    })
+
+    saveTasks(remainingTasks);
+}
+
+export function clearAllTasks(){
+    removeData("flowspace_tasks")
+}

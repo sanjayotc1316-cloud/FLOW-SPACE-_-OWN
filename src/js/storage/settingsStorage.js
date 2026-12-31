@@ -23,3 +23,7 @@ export function getDefaultSettings(){
         overdueReminders: true
     }
 }
+
+export function resetSettings(){
+    saveSettings("flowSpaceSettings",getDefaultSettings())
+}

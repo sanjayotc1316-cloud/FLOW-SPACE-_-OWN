@@ -1,6 +1,11 @@
 import { saveSettings,loadSettings } from "../../storage/settingsStorage";
 import flowSpaceLogo from "../../../assets/Favicon.png";
 import { exportPDF } from "../../services/pdfExport";
+import { clearCompletedTasks } from "../../storage/taskStorage";
+import { clearAllTasks } from "../../storage/taskStorage";
+import { syncTasks } from "../tasks/taskManager";
+import { resetSettings } from "../../storage/settingsStorage";
+import { getDefaultSettings } from "../../storage/settingsStorage";
 
 
 export function renderSettings() {
@@ -124,6 +129,36 @@ export function initializeSettings(){
     let settings = loadSettings("flowSpaceSettings")
     themeSelect.value = settings.theme || "system"
 
+    let notifications = document.getElementById("enable-notifications");
+    let upcoming = document.getElementById("upcoming-reminders");
+    let dueToday = document.getElementById("due-today-reminders");
+    let overdue = document.getElementById("overdue-reminders");
+
+    notifications.checked = settings.notifications;
+    upcoming.checked = settings.upcomingReminders;
+    dueToday.checked = settings.dueTodayReminders;
+    overdue.checked = settings.overdueReminders;
+
+    notifications.addEventListener('change', function(){
+    settings.notifications = notifications.checked;
+    saveSettings("flowSpaceSettings", settings);
+    });
+
+    upcoming.addEventListener('change', function(){
+        settings.upcomingReminders = upcoming.checked;
+        saveSettings("flowSpaceSettings", settings);
+    });
+
+    dueToday.addEventListener('change', function(){
+        settings.dueTodayReminders = dueToday.checked;
+        saveSettings("flowSpaceSettings", settings);
+    });
+
+    overdue.addEventListener('change', function(){
+        settings.overdueReminders = overdue.checked;
+        saveSettings("flowSpaceSettings", settings);
+    });
+
     themeSelect.addEventListener('change',function(){
        settings =  loadSettings("flowSpaceSettings")
        settings.theme = themeSelect.value
@@ -138,6 +173,50 @@ export function initializeSettings(){
                 exportPDF();
             })
         }
+
+
+        let clearCompletedBtn = document.getElementById("clear-completed");
+
+        clearCompletedBtn.addEventListener('click',function(){
+
+            let confirmed = confirm("Are you sure you want to clear all completed tasks? This action cannot be undone.");
+            console.log("Clear completed button clicked");
+            if(confirmed === true){
+                clearCompletedTasks();
+                syncTasks();
+            }
+        })
+
+        let clearAllTasksBtn = document.getElementById("delete-all-tasks");
+        clearAllTasksBtn.addEventListener('click',function(){
+            let confirmed = confirm("Are you sure you want to delete all tasks? This action cannot be undone.");
+            console.log("Clear all button clicked");
+            if(confirmed){
+                clearAllTasks();
+                syncTasks();
+            }
+        })
+
+        let resetSettingsBtn = document.getElementById("reset-settings");
+        resetSettingsBtn.addEventListener('click',function(){
+            let confirmed = confirm("Are you sure you want to reset all settings to their default values? Your tasks will not be deleted.");
+            if(confirmed){
+                resetSettings();
+
+                let settings = getDefaultSettings();
+
+                document.getElementById("enable-notifications").checked = settings.notifications;
+                document.getElementById("upcoming-reminders").checked = settings.upcomingReminders;
+                document.getElementById("due-today-reminders").checked = settings.dueTodayReminders;
+                document.getElementById("overdue-reminders").checked = settings.overdueReminders;
+
+                applyTheme();
+                updateProfile();
+
+                displayName.value = settings.displayName;
+                themeSelect.value = settings.theme;
+            }
+        })
     }
 
 export function updateProfile() {

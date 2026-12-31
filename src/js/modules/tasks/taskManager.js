@@ -3,6 +3,9 @@ import { loadTasks } from "../../storage/taskStorage";
 
 export let tasks = loadTasks()
 let selectedTab = "all";
+export function syncTasks(){
+    tasks = loadTasks();
+}
 
 
 export function renderTasks() {
